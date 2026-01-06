@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update Product</title>
+<style>
+body {
+   background: linear-gradient(135deg,#667eea,#764ba2);
+   height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-family: Verdana, sans-serif;
+   margin:0;
+}
+
+/* Glass Card */
+.card {
+   background: rgba(255,255,255,0.1);
+   backdrop-filter: blur(15px);
+   padding: 35px;
+   width: 420px;
+   border-radius: 15px;
+   box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+   text-align: center;
+   color: #fff;
+}
+
+/* Title */
+h2 {
+   text-align:center;
+   color:#fff;
+   margin-bottom: 20px;
+}
+
+/* Inputs & Button */
+input, button {
+   width:100%;
+   padding:12px;
+   margin-top:12px;
+   border-radius:8px;
+   border:none;
+   outline:none;
+   font-size:16px;
+}
+
+input {
+   background: rgba(255,255,255,0.1);
+   color: #fff;
+}
+
+input::placeholder {
+   color: rgba(255,255,255,0.7);
+}
+
+button {
+   background: #764ba2;
+   color:white;
+   font-weight:bold;
+   cursor:pointer;
+   transition:0.3s;
+}
+
+button:hover { background:#5a189a; }
+</style>
+</head>
+<body>
+
+<div class="card">
+   <h2>✏️ Update Product</h2>
+   <form method="POST" action="editform.do">
+       <input type="number" name="id" placeholder="Enter Product ID" required>
+       <button type="submit">Get Product</button>
+   </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Product | Premium UI</title>
+<style>
+/* RESET & CORE */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', "Segoe UI", sans-serif; }
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(45deg, #0f172a, #1e293b, #334155);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+}
+@keyframes gradientBG {
+    0% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+}
+
+/* GLASS CARD */
+.card {
+    width: 450px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 1;
+}
+
+/* DECORATIVE ORBS */
+.orb { position:absolute; width:200px; height:200px; border-radius:50%; filter:blur(80px); z-index:0; }
+.orb-1 { background:#3b82f6; top:10%; left:20%; }
+.orb-2 { background:#d946ef; bottom:10%; right:20%; }
+
+/* TITLE */
+.card h2 {
+    text-align:center;
+    margin-bottom:35px;
+    color:#ffffff;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:-0.5px;
+}
+
+/* INPUT GROUP */
+.input-group { position:relative; margin-bottom:25px; }
+.input-group input {
+    width:100%;
+    padding:14px 16px;
+    background: rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    outline:none;
+    color:#fff;
+    font-size:16px;
+    transition: all 0.3s ease;
+}
+.input-group label {
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:rgba(255,255,255,0.5);
+    pointer-events:none;
+    transition: all 0.3s ease;
+}
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top:-10px;
+    left:12px;
+    font-size:12px;
+    color:#60a5fa;
+    background:#1e293b;
+    padding:0 6px;
+    border-radius:4px;
+}
+.input-group input:focus {
+    border-color:#3b82f6;
+    background: rgba(255,255,255,0.1);
+    box-shadow:0 0 15px rgba(59,130,246,0.3);
+}
+
+/* CYBER BUTTON */
+button {
+    width:100%;
+    padding:16px;
+    margin-top:10px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    transition: all 0.3s ease;
+    box-shadow:0 4px 15px rgba(139,92,246,0.4);
+}
+button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(139,92,246,0.6);
+    filter:brightness(1.1);
+}
+button:active { transform:translateY(0); }
+
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="card">
+    <h2>Add Product</h2>
+    <form method="POST" action="add.do">
+        <div class="input-group">
+            <input type="number" name="id" required>
+            <label>Product ID</label>
+        </div>
+        <div class="input-group">
+            <input type="text" name="name" required>
+            <label>Product Name</label>
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.01" name="price" required>
+            <label>Price</label>
+        </div>
+        <button type="submit">Save Product</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delete Product</title>
+<style>
+body {
+   margin:0;
+   height:100vh;
+   display:flex;
+   justify-content:center;
+   align-items:center;
+   background: linear-gradient(135deg,#ff512f,#dd2476);
+   font-family:'Segoe UI',sans-serif;
+}
+
+/* Glass Card */
+.card {
+   background: rgba(255,255,255,0.25);
+   backdrop-filter: blur(15px);
+   padding: 35px;
+   border-radius: 15px;
+   width: 380px;
+   box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+h2 {
+   color:white;
+   text-align:center;
+   margin-bottom: 20px;
+}
+
+input, button {
+   width:100%;
+   padding:12px;
+   margin:12px 0;
+   border-radius:8px;
+   border:none;
+   font-size:15px;
+}
+
+input {
+   background: rgba(255,255,255,0.1);
+   color: #fff;
+}
+
+button {
+   background:#ffbe0b;
+   font-weight:bold;
+   cursor:pointer;
+   transition: 0.3s;
+}
+
+button:hover { background:#ffd60a; }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+   <h2>❌ Delete Product</h2>
+   <form method="POST" action="delete.do">
+       <input type="number" name="id" placeholder="Product ID" required>
+       <button type="submit">Delete Product</button>
+   </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome | Product Management</title>
+<style>
+/* RESET */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+/* BODY */
+body {
+   height: 100vh;
+   overflow: hidden;
+   font-family: "Segoe UI", Arial, sans-serif;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: linear-gradient(120deg, #050b1e, #0a1a3a);
+}
+/* AURORA BACKGROUND */
+body::before,
+body::after {
+   content: "";
+   position: absolute;
+   width: 160%;
+   height: 160%;
+   top: -30%;
+   left: -30%;
+   background: radial-gradient(
+       ellipse at center,
+       rgba(72,202,228,0.18),
+       rgba(123,44,191,0.18),
+       transparent 60%
+   );
+   filter: blur(60px);
+   animation: auroraMove 20s ease-in-out infinite;
+}
+body::after {
+   animation-duration: 32s;
+   animation-direction: alternate-reverse;
+}
+@keyframes auroraMove {
+   0%   { transform: translate(-10%, -10%) rotate(0deg); }
+   50%  { transform: translate(10%, 10%) rotate(180deg); }
+   100% { transform: translate(-10%, -10%) rotate(360deg); }
+}
+/* MARQUEE */
+marquee {
+   position: relative;
+   z-index: 2;
+}
+/* WELCOME TEXT */
+h1 {
+   font-size: 45px;
+   padding: 28px 70px;
+   border-radius: 70px;
+   background: linear-gradient(
+       135deg,
+       rgba(255,255,255,0.25),
+       rgba(255,255,255,0.05)
+   );
+   backdrop-filter: blur(14px);
+   border: 1px solid rgba(255,255,255,0.35);
+   color: #e9f5ff;
+   letter-spacing: 2px;
+   font-weight: 600;
+   /* Motion-linked glow */
+   animation:
+       glowPulse 4s ease-in-out infinite,
+       directionGlow 3s ease-in-out infinite alternate;
+}
+/* DEPTH PULSE */
+@keyframes glowPulse {
+   0%,100% {
+       box-shadow: 0 25px 55px rgba(0,0,0,0.7);
+   }
+   50% {
+       box-shadow: 0 32px 75px rgba(72,202,228,0.6);
+   }
+}
+/* LEFT ↔ RIGHT LIGHT CHANGE */
+@keyframes directionGlow {
+   0% {
+       text-shadow:
+           0 0 12px #48cae4,
+           0 0 28px #1e90ff;
+   }
+   100% {
+       text-shadow:
+           0 0 14px #7b2cbf,
+           0 0 30px #f9c74f;
+   }
+}
+</style>
+</head>
+<body>
+<marquee behavior="alternate" scrollamount="5">
+   <h1>✨ Welcome to Product Management ✨</h1>
+</marquee>
+</body>
+</html>

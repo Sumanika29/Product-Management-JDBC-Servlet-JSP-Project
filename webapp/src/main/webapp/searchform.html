@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search Product</title>
+<style>
+body {
+   height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   background: linear-gradient(120deg,#00c6ff,#0072ff);
+   font-family: Arial, sans-serif;
+   margin:0;
+}
+
+/* Glass/Box Card */
+.box {
+   background: rgba(255,255,255,0.1);
+   backdrop-filter: blur(15px);
+   padding: 40px;
+   width: 400px;
+   border-radius: 20px;
+   box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+   text-align: center;
+   color: #fff;
+}
+
+/* Title */
+h2 {
+   text-align: center;
+   color: #fff;
+   margin-bottom: 20px;
+}
+
+/* Inputs & Button */
+input, button {
+   width: 100%;
+   padding: 12px;
+   margin-top: 15px;
+   border-radius: 10px;
+   border: 1px solid rgba(255,255,255,0.3);
+   background: rgba(255,255,255,0.1);
+   color: #fff;
+   font-size: 16px;
+   outline: none;
+}
+
+input::placeholder {
+   color: rgba(255,255,255,0.7);
+}
+
+button {
+   background: #0072ff;
+   color: white;
+   border: none;
+   font-weight: bold;
+   cursor: pointer;
+   transition: 0.3s;
+}
+
+button:hover {
+   background: #023e8a;
+}
+
+</style>
+</head>
+<body>
+<div class="box">
+   <h2>🔍 Search Product</h2>
+   <form method="POST" action="search.do">
+       <input type="number" name="id" placeholder="Enter Product ID" required>
+       <button type="submit">Search Product</button>
+   </form>
+</div>
+</body>
+</html>
